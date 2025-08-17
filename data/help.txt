@@ -19,7 +19,7 @@ Command Summary (@ is optional count, ~ is direction, ^R redraws, ESC aborts)
   v        Version info and credits    |   /        Identify a character
   w        Wear/Wield an item          |   CTRL-K   Quit the game
   x        Exchange weapon             | @ CTRL-P   Repeat the last message
-  <        Go up an up-staircase       |   CTRL-X   Save character and quit
+  <        Go up an up-staircase       |   CTRL-X   Save character
   >        Go down a down-staircase    | @ ~        For movement
 Directions:     7  8  9
                 4  5  6  [5 to rest]
