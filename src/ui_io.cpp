@@ -357,7 +357,7 @@ char getKeyInput() {
                 (void) strcpy(game.character_died_from, "(end of input: panic saved)");
                 if (!saveGame()) {
                     (void) strcpy(game.character_died_from, "panic: unexpected eof");
-                    game.character_is_dead = true;
+                    game.is_quit_game = true;
                 }
                 endGame();
             }

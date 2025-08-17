@@ -130,7 +130,7 @@ void startMoria(uint32_t seed, bool start_new_game, bool roguelike_keys) {
     }
 
     // Loop till dead, or exit
-    while (!game.character_is_dead) {
+    while (!game.character_is_dead && !game.is_quit_game) {
         // Dungeon logic
         playDungeon();
 
@@ -143,7 +143,7 @@ void startMoria(uint32_t seed, bool start_new_game, bool roguelike_keys) {
             }
 
             // should not reach here, but if we do, this guarantees exit
-            game.character_is_dead = true;
+            game.is_quit_game = true;
         }
 
         // New level if not dead
@@ -1389,7 +1389,7 @@ static void commandQuit() {
     flushInputBuffer();
 
     if (getInputConfirmation("Do you really want to quit?")) {
-        game.character_is_dead = true;
+        game.is_quit_game = true;
         dg.generate_new_level = true;
 
         (void) strcpy(game.character_died_from, "Quitting");
@@ -1468,7 +1468,7 @@ static void commandSaveAndExit() {
         printMessage("Saving game...");
 
         if (saveGame()) {
-            endGame();
+            // endGame();
         }
 
         (void) strcpy(game.character_died_from, "(alive and well)");
@@ -1657,7 +1657,7 @@ static void doCommand(char command) {
             commandFlipWizardMode();
             game.player_free_turn = true;
             break;
-        case CTRL_KEY('X'): // e(^X)it and save
+        case CTRL_KEY('X'): // save game only
             commandSaveAndExit();
             game.player_free_turn = true;
             break;

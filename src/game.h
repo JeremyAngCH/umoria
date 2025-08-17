@@ -36,6 +36,7 @@ typedef struct Game_t {
     uint32_t magic_seed = 0; // Seed for initializing magic items (Potions, Wands, Staves, Scrolls, etc.)
     uint32_t town_seed = 0;  // Seed for town generation
 
+    bool is_quit_game = false;
     bool character_generated = false; // Don't save score until character generation is finished
     bool character_saved = false;     // Prevents save on kill after saving a character
     bool character_is_dead = false;   // `true` if character has died

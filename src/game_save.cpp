@@ -450,8 +450,10 @@ static bool saveChar(const std::string &filename) {
         return false;
     }
 
+#if 0
     game.character_saved = true;
     dg.game_turn = -1;
+#endif
 
     return true;
 }

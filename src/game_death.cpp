@@ -125,6 +125,13 @@ void endGame() {
     // flush all input
     flushInputBuffer();
 
+    if (game.is_quit_game) {
+        clearScreen();
+        printCharacter();
+        waitForContinueKey(23);
+        goto skipSave;
+    }
+
     // If the game has been saved, then save sets turn back to -1,
     // which inhibits the printing of the tomb.
     if (dg.game_turn >= 0) {
@@ -134,11 +141,13 @@ void endGame() {
         printTomb();
     }
 
-    // Save the memory at least.
-    if (game.character_generated && !game.character_saved) {
+    // Save the memory at least. (Will not save if character is dead)
+    if (game.character_generated && !game.character_saved && !game.character_is_dead) {
         (void) saveGame();
     }
 
+skipSave:
+#if 0
     // add score to score file if applicable
     if (game.character_generated) {
         // Clear `game.character_saved`, strange thing to do, but it prevents
@@ -148,6 +157,7 @@ void endGame() {
         recordNewHighScore();
         showScoresScreen();
     }
+#endif
     eraseLine(Coord_t{23, 0});
 
     exitProgram();
